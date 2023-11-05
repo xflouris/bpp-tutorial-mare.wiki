@@ -66,10 +66,10 @@ Omitting sequence labels also constitutes a valid format:
 seed =  -1
 
 # input and output files
-seqfile  = ../phryno.txt           # sequence file (per-locus alignments)
-Imapfile = ../phryno5s.Imap.txt    # assignments of samples to species
-outfile  = out.txt                 # output log file
-mcmcfile = mcmc.txt                # file to log mcmc samples
+seqfile  = baobab.reduced.A01.ctl  # sequence file (per-locus alignments)
+Imapfile = baobab.6taxa.map        # assignments of samples to species
+outfile  = out.baobab.A01.1.txt    # output log file
+mcmcfile = mcmc.baobab.A01.1.txt   # file to log mcmc samples
 
 # Selection of analysis type by setting options "speciesdelimitation" and "speciestree"
 # A00 - estimation of parameters on fixed phylogeny
@@ -78,27 +78,25 @@ mcmcfile = mcmc.txt                # file to log mcmc samples
 # A11 - joint species tree inference and species delimitation
 
 # enable species delimitation (two available algorithms):
-# speciesdelimitation = 0          # species delimitation disabled (default)
-# speciesdelimitation = 1 0 2      # species delimitation algorithm 0 finetune (e)
-speciesdelimitation = 1 1 2 0.5    # species delimitation algorithm 1 finetune (a m)
+speciesdelimitation = 0             # species delimitation disabled (default)
+# speciesdelimitation = 1 0 2       # species delimitation algorithm 0 finetune (e)
+# speciesdelimitation = 1 1 2 0.5   # species delimitation algorithm 1 finetune (a m)
 
 # enable species tree inference
 speciestree = 1
 
 # specification of: # of species, whitespace-separated list of species
 # followed by max number of sequences for each species at a locus,
-# and a starting (fixed for A00 and A10) species tree
-species&tree = 5  NCA SCA NBC CBC SBC
-                  18  44  20  34  20
-                 (((NCA,(SCA,NBC)),CBC),SBC);
-#                ((NCA, ((SCA, NBC), CBC)), SBC);
-#                (((NCA, SCA), (NBC, CBC)), SBC);
+# and a starting species tree (fixed for A00 and A10)
+species&tree =  6  Adig Agra Agre Amad Arub Smic
+                      3    2    1    2    2    1
+                   (((Agra, (Smic,Amad)),(Adig,Agre)),Arub);
 
 
-usedata = 1      #  0: do no use data (prior); 1: use sequence data
-nloci = 2        # number of data sets (alignments) in seqfile
+  usedata = 1      #  0: do no use data (prior); 1: use sequence data
+    nloci = 100    # number of data sets (alignments) in seqfile
 
-cleandata = 0    # remove sites with ambiguity data (1:yes, 0:no)?
+cleandata = 0      # remove sites with ambiguity data (1:yes, 0:no)?
 
 # species model prior (four potential priors: 0,1,2,3)
 # Method A01 (species tree inference) uses speciesmodelprior = 1
@@ -107,10 +105,13 @@ cleandata = 0    # remove sites with ambiguity data (1:yes, 0:no)?
 speciesmodelprior = 1         * 0: uniform labeled histories; 1:uniform rooted trees
 
 # theta and gamma priors
-#thetaprior = 3 0.004 e       # Inverse-Gamma(a, b) for theta
-#tauprior   = 3 0.004         # Inverse-Gamma(a, b) for root tau
-thetaprior = gamma 2 1000     # Gamma(a,b) for theta
-tauprior   = gamma 2 1000     # Gamma(a,b) for root tau
+ thetaprior = 2 0.01 e         # Inverse-Gamma(a, b) for theta
+ tauprior   = 3 0.07           # Inverse-Gamma(a, b) for root tau
+# equivalently, we could have used:
+# thetaprior = invgamma 2 0.01 e
+# tauprior   = invgamma 3 0.07
+#thetaprior = gamma 3 300     # Gamma(a,b) for theta
+#tauprior   = gamma 3 85      # Gamma(a,b) for root tau
 
 # auto-tune step-length parameters during burnin (1: yes, 0: no)
 # Potentially, followed by a colon and starting values (otherwise defaults are used)
@@ -123,11 +124,11 @@ print = 1 0 0 0    # MCMC samples, locusrate, heredity scalars, Gene trees
 # MCMC chain information
 # Total chain length is: burnin + sampfreq*nsample
 # First burnin samples are discarded, then we log every sampfreq-th sample
-burnin = 8000       # discard first 8000 steps
-sampfreq = 2        # log sample every 2nd step (after burnin)
-nsample = 100000    # number of samples to log in mcmcfile
+  burnin = 50000       # discard first 50000 steps
+sampfreq = 5           # log sample every 5th step (after burnin)
+ nsample = 100000      # number of samples to log in mcmcfile
 
 # threads
 # threads = 2          # threads = threads
-threads = 2 1 1        # threads = threads starting_core step
+  threads = 2 1 1      # threads = threads starting_core step
 ```
