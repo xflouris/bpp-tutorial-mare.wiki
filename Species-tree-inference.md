@@ -84,3 +84,84 @@ Distributing workload to threads:
 0:00 taken to read and process data..
 Restarting timer...
 ```
+
+The next part provides a description of the values printed on screen during the MCMC run.
+BPP prints many values on screen which we can cluster into three categories:
+1. The first column is a progress indicator with the percentage of the the completed MCMC run. Negative progress means we are still in the burn-in.
+2. The next block of columns shows the acceptance proportions for each activated MCMC move. In our case we have 8 active proposals.
+3. The remaining columns indicate information about the chain at that point in the run, e.g. running means for the root theta and tau, sum of gene tree log-densities, and mean log-likelihood.
+
+If `finetune` was set to 1, BPP will optimize step-length values during burn-in, such that acceptance proportions (Pjump) are around 30%.
+
+BPP typically does four rounds of optimization and prints on screen the *Current Pjump* (acceptance proportions for each enabled MCMC move at that step), *Current finetune* (step-length/tuning parameters at that step) and *New finetune* (the new optimized tuning parameter values).
+
+```
+-*- Terms index -*-
+
+  Prgs: progress of MCMC run (negative progress means burnin)
+  Gage: gene-tree age proposal
+  Gspr: gene-tree SPR proposal
+   th1: species tree theta proposal  (sliding window)
+   thg: species tree theta proposal  (gibbs sampler)
+   tau: species tree tau proposal
+   mix: mixing proposal
+ stree: Sspr (0.8000) & Ssnl (0.2000)
+theta1: root node mean theta
+  tau1: root node mean tau
+log-PG: log-probability of gene trees (MSC)
+ log-L: mean log-L of observing data
+
+     |           Acceptance proportions            |
+Prgs | Gage Gspr  th1  thg  tau  mix   Sspr   Ssnl | theta1    tau1       log-PG          log-L
+----------------------------------------------------------------------------------------------
+ -15%  0.34 0.03 0.14 1.00 0.04 0.25 0.0112 0.0000   0.0414  0.0090   3502.79088  -451119.29292  1:01
+
+                      Gage    Gspr     th1     tau     mix lrht  phi   pi qmat alfa mubr nubr mu_i nu_i brte mrte mr_i
+Current Pjump:     0.33984 0.03192 0.13636 0.03943 0.24688   -    -    -    -    -    -    -    -    -    -  - - 
+Current finetune:  0.02000 0.02000 0.02000 0.02000 0.02000   -    -    -    -    -    -    -    -    -    -  - - 
+New finetune:      0.02320 0.00197 0.00854 0.00243 0.01603   -    -    -    -    -    -    -    -    -    -  - - 
+
+ -10%  0.34 0.28 0.18 1.00 0.03 0.33 0.0088 0.0000   0.0390  0.0111   3534.97890  -451072.62067  2:06
+
+                      Gage    Gspr     th1     tau     mix lrht  phi   pi qmat alfa mubr nubr mu_i nu_i brte mrte mr_i
+Current Pjump:     0.33818 0.28224 0.17769 0.02730 0.33096   -    -    -    -    -    -    -    -    -    -  - - 
+Current finetune:  0.02320 0.00197 0.00854 0.00243 0.01603   -    -    -    -    -    -    -    -    -    -  - - 
+New finetune:      0.02675 0.00184 0.00480 0.00021 0.01801   -    -    -    -    -    -    -    -    -    -  - - 
+
+  -5%  0.34 0.30 0.21 1.00 0.17 0.29 0.0276 0.0000   0.0362  0.0128   3552.25420  -451076.22781  3:11
+
+                      Gage    Gspr     th1     tau     mix lrht  phi   pi qmat alfa mubr nubr mu_i nu_i brte mrte mr_i
+Current Pjump:     0.33784 0.29664 0.21280 0.17162 0.28628   -    -    -    -    -    -    -    -    -    -  - - 
+Current finetune:  0.02675 0.00184 0.00480 0.00021 0.01801   -    -    -    -    -    -    -    -    -    -  - - 
+New finetune:      0.03081 0.00181 0.00327 0.00011 0.01706   -    -    -    -    -    -    -    -    -    -  - - 
+
+   0%  0.34 0.30 0.30 1.00 0.31 0.30 0.0319 0.0000   0.0361  0.0128   3545.81158  -451075.26111  4:16
+
+                      Gage    Gspr     th1     tau     mix lrht  phi   pi qmat alfa mubr nubr mu_i nu_i brte mrte mr_i
+Current Pjump:     0.33759 0.29942 0.29857 0.30593 0.30468   -    -    -    -    -    -    -    -    -    -  - - 
+Current finetune:  0.03081 0.00181 0.00327 0.00011 0.01706   -    -    -    -    -    -    -    -    -    -  - - 
+New finetune:      0.03545 0.00181 0.00326 0.00011 0.01737   -    -    -    -    -    -    -    -    -    -  - - 
+
+   5%  0.34 0.30 0.33 1.00 0.31 0.30 0.0275 0.0000   0.0360  0.0129   3565.31782  -451076.34673  5:20
+  10%  0.34 0.30 0.33 1.00 0.30 0.30 0.0270 0.0000   0.0358  0.0130   3525.38947  -451077.32279  6:27
+  15%  0.34 0.30 0.34 1.00 0.30 0.30 0.0273 0.0000   0.0357  0.0130   3511.04470  -451077.40831  7:37
+  20%  0.34 0.30 0.34 1.00 0.31 0.30 0.0263 0.0000   0.0357  0.0130   3541.31648  -451077.72897  8:43
+  25%  0.34 0.30 0.35 1.00 0.31 0.30 0.0267 0.0000   0.0357  0.0130   3490.99149  -451078.15368  9:47
+  30%  0.34 0.30 0.35 1.00 0.31 0.30 0.0270 0.0000   0.0357  0.0130   3540.13960  -451078.20623  10:51
+  35%  0.34 0.30 0.35 1.00 0.31 0.30 0.0277 0.0000   0.0357  0.0130   3562.07204  -451078.04256  11:54
+  40%  0.34 0.30 0.35 1.00 0.30 0.30 0.0274 0.0000   0.0358  0.0130   3579.15400  -451077.83537  12:57
+  45%  0.34 0.30 0.35 1.00 0.31 0.30 0.0281 0.0000   0.0358  0.0130   3553.45697  -451077.75123  14:01
+  50%  0.34 0.30 0.35 1.00 0.31 0.30 0.0284 0.0000   0.0358  0.0130   3551.78101  -451077.96474  15:13
+  55%  0.34 0.30 0.35 1.00 0.31 0.30 0.0284 0.0000   0.0357  0.0130   3549.15315  -451077.97159  16:17
+  60%  0.34 0.30 0.35 1.00 0.31 0.30 0.0279 0.0000   0.0358  0.0130   3519.65344  -451077.82639  17:25
+  65%  0.34 0.30 0.35 1.00 0.31 0.30 0.0275 0.0000   0.0357  0.0130   3573.95068  -451077.91165  18:33
+  70%  0.34 0.30 0.36 1.00 0.31 0.30 0.0274 0.0000   0.0357  0.0130   3556.62447  -451077.85928  19:41
+  75%  0.34 0.30 0.36 1.00 0.31 0.30 0.0275 0.0000   0.0358  0.0130   3535.42881  -451077.70517  20:52
+  80%  0.34 0.30 0.36 1.00 0.31 0.30 0.0277 0.0000   0.0358  0.0130   3553.20440  -451077.82286  22:01
+  85%  0.34 0.30 0.36 1.00 0.31 0.30 0.0278 0.0000   0.0358  0.0130   3507.81168  -451077.80744  23:17
+  90%  0.34 0.30 0.36 1.00 0.31 0.30 0.0277 0.0000   0.0358  0.0130   3598.85073  -451077.79973  24:29
+  95%  0.34 0.30 0.36 1.00 0.31 0.30 0.0278 0.0000   0.0358  0.0130   3569.93103  -451077.91842  25:38
+ 100%  0.34 0.30 0.36 1.00 0.31 0.30 0.0281 0.0000   0.0358  0.0130   3537.12746  -451077.89897  26:46
+
+26:46 spent in MCMC
+```
