@@ -165,3 +165,46 @@ New finetune:      0.03545 0.00181 0.00326 0.00011 0.01737   -    -    -    -   
 
 26:46 spent in MCMC
 ```
+
+In the last part of the output, BPP summarizes the MCMC sample. There are four sections:
+
+```
+Species in order:
+   1. Adig
+   2. Agra
+   3. Agre
+   4. Amad
+   5. Arub
+   6. Smic
+
+(A) Best trees in the sample (10 distinct trees in all)
+    41867  0.41867  0.41867 (((Adig, (Agra, (Amad, Arub))), Agre), Smic);
+    34700  0.34700  0.76566 (((Adig, Agre), (Agra, (Amad, Arub))), Smic);
+    13043  0.13043  0.89609 ((Adig, ((Agra, (Amad, Arub)), Agre)), Smic);
+     3812  0.03812  0.93421 (((Adig, ((Agra, Amad), Arub)), Agre), Smic);
+     3736  0.03736  0.97157 (((Adig, Agre), ((Agra, Amad), Arub)), Smic);
+     1572  0.01572  0.98729 ((Adig, (((Agra, Amad), Arub), Agre)), Smic);
+      588  0.00588  0.99317 (((Adig, ((Agra, Arub), Amad)), Agre), Smic);
+      474  0.00474  0.99791 (((Adig, Agre), ((Agra, Arub), Amad)), Smic);
+      208  0.00208  0.99999 ((Adig, (((Agra, Arub), Amad), Agre)), Smic);
+        1  0.00001  1.00000 (((Adig, Agre), (Agra, (Amad, Smic))), Arub);
+
+(B) Best splits in the sample of trees (11 splits in all)
+100000 0.999990  010110
+100000 0.999990  111110
+ 89610 0.896091  000110
+ 46267 0.462665  110110
+ 38911 0.389106  101000
+ 14823 0.148229  011110
+  9120 0.091199  010100
+  1270 0.012700  010010
+     1 0.000010  111101
+     1 0.000010  010101
+     1 0.000010  000101
+
+(C) Majority-rule consensus tree
+((Adig, (Agra, (Amad, Arub) #0.896091) #0.999990, Agre) #0.999990, Smic);
+
+(D) Best tree (or trees from the mastertree file) with support values
+(((Adig, (Agra, (Amad, Arub) #0.896091) #0.999990) #0.462665, Agre) #0.999990, Smic);   [P = 0.418666]
+```
