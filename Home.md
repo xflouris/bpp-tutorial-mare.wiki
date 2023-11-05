@@ -15,3 +15,7 @@
 * [Imap file](Control-file-format-and-options#imap-file)
 * [Sequence file](Control-file-format-and-options#sequence-file)
 * [Control file](Control-file-format-and-options#control-file)
+
+## [Demo: Species tree inference](Species-tree-inference)
+* [Running BPP](Species-tree-inference#Running-BPP)
+* [Output files](Species-tree-inference#Output-files)
