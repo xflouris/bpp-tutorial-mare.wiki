@@ -132,3 +132,42 @@ sampfreq = 5           # log sample every 5th step (after burnin)
 # threads = 2          # threads = threads
   threads = 2 1 1      # threads = threads starting_core step
 ```
+### Priors on theta and tau
+
+All &theta; parameters (both modern and extinct ancestral species) in the MSC model are assigned one of the following four available priors:
+
+```
+thetaprior = gamma a b          # Gamma(a,b) 
+thetaprior = invgamma a b e     # Inverse-Gamma(a,b) with estimation of theta
+thetaprior = invgamma a b       # Inverse-Gamma(a,b) with integrated-out theta
+thetaprior = beta p q min max   # Beta(p,q,min,max)
+```
+
+The prior for the the root node &tau; is:
+```
+tauprior = gamma a b           # Gamma(a,b)
+tauprior = invgamma a b        # Inverse-Gamma(a,b)
+```
+In our demo, we use a diffuse prior by setting the shape a=2, and we adjust the rate parameter (b) to reflect the mean (a/b).
+
+![](https://github.com/bpp/bpp-tutorial/blob/master/figs/plot-prior.png)
+
+You can use for example R to visualize the distributions:
+
+
+```R
+# For gamma distribution
+a <- 2; b <- 2000
+curve(dgamma(x,a,b), from=0, to=0.01)
+qgamma(c(0.025, 0.975), a, b)      # calculates the 95% interval
+
+# For inverse gamma distribution
+
+# install invgamma packages if not installed yet
+install.packages("invgamma")
+library("invgamma")
+a <- 3; b <- 0.002;
+curve(dinvgamma(x,a,b), from=0, to=0.01)
+qinvgamma(c(0.025, 0.975), a, b)   # calculates the 95% interval
+
+```
