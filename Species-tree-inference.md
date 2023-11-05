@@ -208,3 +208,20 @@ Species in order:
 (D) Best tree (or trees from the mastertree file) with support values
 (((Adig, (Agra, (Amad, Arub) #0.896091) #0.999990) #0.462665, Agre) #0.999990, Smic);   [P = 0.418666]
 ```
+
+The 'Species in order:' section will be useful for the Part (B).
+
+**Part (A) lists the best trees in the sample** (species trees) sorted in descending order of their posterior probabilities. There are four columns for each record (tree):
+1. The number of times (frequency) the species tree appears in the MCMC sample
+2. The posterior probability of the tree, i.e. its frequency over the number of samples in the MCMC file (`nsample`+1).
+3. The cumulative posterior probability of all previous (better) trees including the current one, i.e. the sum of posteriors upto that line.
+4. The species tree in newick notation.
+
+**Part (B) shows the best splits in the sample of trees** along with their posterior probabilities. Each split, often referred to as a *bipartition*, is defined by a specific branch in the tree. Removing this branch divides the tree into two distinct components or subgraphs, thereby partitioning the taxa into two distinct sets. There are three columns:
+1. The number of times (frequency) the split appears in the MCMC sample. The frequency is computed by constructing bipartitions for each tree in the sample and tallying their occurences.
+2. The posterior probability of the split, calculated as the frequency over the number of samples in the MCMC file. It provides a measure of confidence in the observed split.
+3. The bipartition in bit-vector format. The bit-vector succinctly indicates the partition each taxon falls into, following the order specified above Part A.
+
+**Part (C) presents the majority-rule consensus tree** in newick format. This tree is constructed by amalgamating all splits with frequency exceeding 50%. This criterion ensures that only the most robust and well-supported splits contribute to the final consensus tree. However, in cases where the available data do not provide sufficient information, the majority-rule consensus tree might contain multifurcations, which indicate instances where the data lack the necessary detail to resolve the corresponding clades. For example, the first bipartition (010110) tells us that Agra, Amad, and Arub appeared in the same clade in all but one of the samples.
+
+**Part (D) shows the best tree from the MCMC sample file** in newick format and its posterior probability from Part A. This tree is bifurcating as it comes from the sample file, and has support values on each inner node. The support value represents the frequency of the split (Part B) defined by its parental node.
