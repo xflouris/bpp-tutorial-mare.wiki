@@ -10,3 +10,8 @@
 * [Assumptions](BPP-assumptions-models-and-input-files#assumptions-when-using-bpp)
 * [MSC Model](BPP-assumptions-models-and-input-files#msc-model)
 * [Types of analysis](BPP-assumptions-models-and-input-files#types-of-analysis)
+
+## [Control file format and options](Control-file-format-and-options)
+* [Imap file](Control-file-format-and-options#imap-file)
+* [Sequence file](Control-file-format-and-options#sequence-file)
+* [Control file](Control-file-format-and-options#control-file)
