@@ -1,0 +1,7 @@
+
+
+## [Installation](Installation)
+* [Compiling BPP from source](Installation#Compiling-BPP-from-source)
+* [Pre-compiled BPP binaries](Installation#Pre-compiled-BPP-binaries)
+* [Setting up the PATH variable - Linux example](Installation#setting-up-the-path-variable---linux-example)
+* [Obtaining the tutorial files](Installation#Obtaining-the-tutorial-files)
