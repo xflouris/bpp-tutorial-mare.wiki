@@ -83,3 +83,18 @@ If using BASH, you can include the $HOME/bin folder in the path permanently by a
 echo 'PATH=$PATH:$HOME/bin' >> $HOME/.bashrc
 ```
 
+### Obtaining the tutorial files
+
+```bash
+mkdir DEMO; cd DEMO
+wget https://github.com/xflouris/bpp-tutorial-mare/raw/master/data/baobab-reduced.tar.gz
+tar zxvf baobab-reduced.tar.gz
+cd baobab-reduced
+
+# Create two folders for running two independent analysis
+mkdir -p A01/R1 A11/R2
+
+# Execute one run
+cd A01/R1
+bpp --cfile ../../baobab.reduced.A01.ctl
+```
