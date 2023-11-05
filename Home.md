@@ -19,3 +19,7 @@
 ## [Demo: Species tree inference](Species-tree-inference)
 * [Running BPP](Species-tree-inference#Running-BPP)
 * [Output files](Species-tree-inference#Output-files)
+
+## [Parallelization and checkpointing](Parallelization-and-checkpointing)
+
+## [Contact, questions, support](Contact-questions-support)
