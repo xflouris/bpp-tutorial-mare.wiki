@@ -150,7 +150,7 @@ tauprior = invgamma a b        # Inverse-Gamma(a,b)
 ```
 In our demo, we use a diffuse prior by setting the shape a=2, and we adjust the rate parameter (b) to reflect the mean (a/b).
 
-![](https://github.com/bpp/bpp-tutorial/blob/master/figs/plot-prior.png)
+![](https://github.com/bpp/bpp-tutorial-mare/blob/master/figs/plot-prior.png)
 
 You can use for example R to visualize the distributions:
 
