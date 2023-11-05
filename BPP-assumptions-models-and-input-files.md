@@ -29,6 +29,34 @@ Both &tau; and &theta; are measured by the **expected number of substitutions pe
 
 In general, if there are *s* species in the species tree, the model will involve (*s*-1) species divergence times (<i>&tau;</i>s) and (*s*-1) ancestral <i>&theta;</i>s. If a species has at least two sequences at any loci, a <i>&theta;</i> for that species will be used as well. If there is one species, the model will involve one parameter only (<i>&theta;</i> for that species).
 
+## Types of analysis
+
+BPP implements four methods for analyzing multi-locus sequence data. They can be specified by setting the control file options `speciesdelimitation` and `speciestree` to either **0** (disable) or **1** (enable).
+<table>
+  <tr>
+    <td rowspan="2" align="center" style="color:red;"><b>speciesdelimitation</b></td>
+    <td colspan="2" align="center"><b>speciestree</b></td>
+  </tr>
+  <tr>
+    <td align="center"><b>1</b></td>
+    <td align="center"><b>0</b></td>
+  </tr>
+  <tr>
+    <td align="center"><b>0</b></td>
+    <td><b>A00.</b> &nbsp; Estimation of parameters under the multispecies coalescent model with out without gene flow</td>
+    <td><b>A01.</b> &nbsp; Inference of species tree when the assignment and delimitation are given</td>
+  </tr>
+  <tr>
+    <td align="center"><b>1</b></td>
+    <td><b>A10.</b> &nbsp; Species delimitation using a ﬁxed guide tree</td>
+    <td><b>A11.</b> &nbsp; Joint species delimitation and species-tree inference or unguided species delimitation</td>
+  </tr>
+</table>
+
+In this tutorial we will be working with methods **A00** and **A01**. In the first part of the tutorial, we will estimate a species tree (without accounting for gene flow) for our dataset (method **A01**). Once we have a species tree, we will estimate the parameters under the multispecies coalescent model again without accounting for geneflow (method **A00**).
+
+The second part of the tutorial will deal with estimating the parameters of the model in the presence of gene flow.
+
 ## Input files:
 
 For all BPP analyses there are three necessary input files:
