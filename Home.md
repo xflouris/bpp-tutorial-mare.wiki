@@ -9,3 +9,4 @@
 ## [BPP assumptions, models and input files](BPP-assumptions-models-and-input-files)
 * [Assumptions](BPP-assumptions-models-and-input-files#assumptions-when-using-bpp)
 * [MSC Model](BPP-assumptions-models-and-input-files#msc-model)
+* [Types of analysis](BPP-assumptions-models-and-input-files#types-of-analysis)
