@@ -16,9 +16,13 @@
 * [Sequence file](Control-file-format-and-options#sequence-file)
 * [Control file](Control-file-format-and-options#control-file)
 
-## [Demo: Species tree inference](Species-tree-inference)
+## [Demo: Species tree inference (Baobab dataset)](Species-tree-inference)
 * [Running BPP](Species-tree-inference#Running-BPP)
 * [Output files](Species-tree-inference#Output-files)
+
+## [Demo: Parameter estimation under the MSC (Baobab dataset)](Parameter-estimation-under-the-MSC)
+* [Running BPP](Parameter-estimation-under-the-MSC#Running-BPP)
+* [Output files](Parameter-estimation-under-the-MSC#Output-files)
 
 ## [Parallelization and checkpointing](Parallelization-and-checkpointing)
 
