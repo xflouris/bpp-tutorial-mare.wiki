@@ -192,4 +192,4 @@ Node (+1)       Tau      Theta    Label
 9          0.003641   0.015142    AgraAmadArub
 10         0.003271   0.011021    AmadArub
 ```
-![](https://github.com/bpp/bpp-tutorial-mare/blob/master/figs/baobab.A00.png)
+![](https://github.com/xflouris/bpp-tutorial-mare/blob/main/figs/baobab.A00.png)
