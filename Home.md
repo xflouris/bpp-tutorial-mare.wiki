@@ -24,6 +24,8 @@
 * [Running BPP](Parameter-estimation-under-the-MSC-(Baobab-dataset)#Running-BPP)
 * [Output files](Parameter-estimation-under-the-MSC-(Baobab-dataset)#Output-files)
 
+## [Models of gene flow](Models-of-gene-flow]
+
 ## [Parallelization and checkpointing](Parallelization-and-checkpointing)
 
 ## [Contact, questions, support](Contact-questions-support)
