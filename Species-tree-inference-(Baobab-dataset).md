@@ -261,6 +261,14 @@ The 'Species in order:' section will be useful for the Part (B).
 3. The cumulative posterior probability of all previous (better) trees including the current one, i.e. the sum of posteriors upto that line.
 4. The species tree in newick notation.
 
+The two best trees differ on the placement of Agre and are illustrated below:
+```
+    41867  0.41867  0.41867 (((Adig, (Agra, (Amad, Arub))), Agre), Smic);
+    34700  0.34700  0.76566 (((Adig, Agre), (Agra, (Amad, Arub))), Smic);
+```
+![](https://github.com/xflouris/bpp-tutorial-mare/blob/main/figs/baobab-A01.png)
+
+
 **Part (B) shows the best splits in the sample of trees** along with their posterior probabilities. Each split, often referred to as a *bipartition*, is defined by a specific branch in the tree. Removing this branch divides the tree into two distinct components or subgraphs, thereby partitioning the taxa into two distinct sets. There are three columns:
 1. The number of times (frequency) the split appears in the MCMC sample. The frequency is computed by constructing bipartitions for each tree in the sample and tallying their occurences.
 2. The posterior probability of the split, calculated as the frequency over the number of samples in the MCMC file. It provides a measure of confidence in the observed split.
