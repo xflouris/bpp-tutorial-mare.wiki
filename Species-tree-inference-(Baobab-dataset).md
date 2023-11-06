@@ -1,3 +1,47 @@
+## Dataset
+
+For the purpose of this tutorial, our dataset is a subset of baobabs (*Adansonia*) from Karimi et al. (2020).
+
+<img src="https://github.com/xflouris/bpp-tutorial-mare/blob/main/figs/Karimi2020-Fig2.png" width="900">
+
+As an outgroup we use *Scleronema micranthaum*. Below is the subset of species along with the number of individuals.
+
+<table>
+<tr>
+<td><b>Species</b></td>
+<td><b>Acronym</b></td>
+<td><b>Sequences</b></td>
+</tr>
+<tr>
+<td><i>A. digitata</i></td>
+<td>Adig</td>
+<td>3</td>
+</tr>
+<td><i>A. grandidierii</i></td>
+<td>Agra</td>
+<td>2</td>
+<tr>
+<td><i>A. gregorii</i></td>
+<td>Agre</td>
+<td>1</td>
+</tr>
+<tr>
+<td><i>A. madagascariensis</i></td>
+<td>Amad</td>
+<td>2</td>
+</tr>
+<tr>
+<td><i>A. rubrostipa</i></td>
+<td>Arub</td>
+<td>2</td>
+</tr>
+<tr>
+<td><i>S. micranthaum</i></td>
+<td>Smic</td>
+<td>1</td>
+</tr>
+</table>
+
 ## Running BPP
 
 Run two analyses in order to ensure convergence
