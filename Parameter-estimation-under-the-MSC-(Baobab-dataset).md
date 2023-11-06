@@ -10,6 +10,20 @@ cd ../R2
 bpp --cfile ../../baobap.A00.ctl
 ```
 
+If you are running BPP on the UK Crop Diversity HPC then use the following commands:
+```bash
+ssh gruffalo.cropdiversity.ac.uk
+cd scratch
+mkdir -p MARE/BPP/baobab/A00/R1 MARE/BPP/baobab/A00/R2
+cd MARE/BPP/baobab/
+srun --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=1G --partition=short --pty bash
+```
+to start a session on a compute node. Now, run BPP using the `--no-pin` argument to disable core pinning.
+
+```bash
+bpp --cfile 
+```
+
 ## Output screen
 
 Output shown on screen is also logged in the file specified by the `outfile` option in the control file. 
