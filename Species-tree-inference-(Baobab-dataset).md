@@ -42,9 +42,43 @@ As an outgroup we use *Scleronema micranthaum*. Below is the subset of species a
 </tr>
 </table>
 
-## Running BPP
+## Running BPP on the crop diversity HPC
 
-Run two analyses in order to ensure convergence
+Connect to the Crop Diversity HPC
+```bash
+ssh username@gruffalo.cropdiversity.ac.uk
+```
+
+If you have not obtained the dataset, follow the instructions [Installation](Installation) instructions in the [Obtaining the tutorial files](Installation#obtaining-the-tutorial-files) section.
+
+``
+Create the appropriate folders and copy the control file:
+```bash
+cd scratch
+mkdir -p bpp-runs/A01
+cd bpp-runs/A01
+cp ~/baobab/A01/baobab.A01.ctl .
+```
+Now open the control file and edit the path to the sequence and map file, so that it looks like that:
+
+```
+ seqfile = /home/username/baobab/baobab.phy
+Imapfile = /home/username/baobab/baobab.map
+```
+You can use the available editors to open the file, e.g.
+```bash
+# vi/vim editor
+vi baobab.A01.ctl
+
+#emacs
+emacs baobab.A01.ctl
+
+# nano or pico
+nano baobab.A01.ctl
+pico baobab.A01.ctl
+```
+
+Run two analyses in order to ensure convergence.
 
 ```bash
 mkdir -p A01/R1 A01/R2
