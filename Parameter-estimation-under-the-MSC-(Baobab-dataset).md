@@ -47,6 +47,8 @@ bpp --no-pin --cfile baobab.A00.ctl
 
 Typically, we need to run at least two analyses in order to check for convergence. We will compare runs when they finish.
 
+Note that we are using Tree 1 from the A01 analysis:
+![](https://github.com/xflouris/bpp-tutorial-mare/blob/main/figs/tree1.png)
 
 ## Output screen
 
