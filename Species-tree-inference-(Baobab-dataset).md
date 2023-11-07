@@ -4,7 +4,7 @@ For the purpose of this tutorial, our dataset is a subset of baobabs (*Adansonia
 
 <img src="https://github.com/xflouris/bpp-tutorial-mare/blob/main/figs/Karimi2020-Fig2.png" width="900">
 
-As an outgroup we use *Scleronema micranthaum*. Below is the subset of species along with the number of individuals.
+As an outgroup we use *Scleronema micranthaum*. Below is the subset of species along with the number of individuals. The dataset consists of 100 loci.
 
 <table>
 <tr>
