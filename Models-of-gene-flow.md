@@ -1,4 +1,4 @@
-BPP implements two models of gene flow, the **mutlispecies coalescent with introgression** (MSC-I) (see Flouri et al. 2020) and the **multispecies coalescent with migration** (MSC-M) model (see Flouri et al. 2023).
+BPP implements two models of gene flow, the **mutlispecies coalescent with introgression (MSC-I)** (see Flouri et al. 2020) and the **multispecies coalescent with migration (MSC-M)** model (see Flouri et al. 2023).
 
 ## Multispecies coalescent with introgression (MSC-I) model
 
