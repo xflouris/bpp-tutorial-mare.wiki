@@ -78,16 +78,14 @@ nano baobab.A01.ctl
 pico baobab.A01.ctl
 ```
 
-Run two analyses in order to ensure convergence.
+Finally, run bpp on a compute node:
 
 ```bash
-mkdir -p A01/R1 A01/R2
-cd A01/R1
-bpp --cfile ../../baobap.A01.ctl
-cd ../R2
-bpp --cfile ../../baobap.A01.ctl
+srun --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=1G --partition=short --pty bash
+bpp --no-pin --cfile ../../baobap.A01.ctl
 ```
 
+Typically, we need to run at least two analyses in order to check for convergence. We will compare runs when they finish.
 
 
 ## Output screen
