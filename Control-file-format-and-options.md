@@ -58,6 +58,7 @@ Omitting sequence labels also constitutes a valid format:
 .
 .
 ```
+See an example [Sequence file](https://raw.githubusercontent.com/xflouris/bpp-tutorial-mare/main/data/baobab.reduced.2.txt) consisting of two loci for the Baobab dataset.
 
 ## Control file
 
