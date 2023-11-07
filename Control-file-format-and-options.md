@@ -170,5 +170,6 @@ library("invgamma")
 a <- 3; b <- 0.002;
 curve(dinvgamma(x,a,b), from=0, to=0.01)
 qinvgamma(c(0.025, 0.975), a, b)   # calculates the 95% interval
-
 ```
+
+#### Next: [Demo 1: A01](Species-tree-inference-(Baobab-dataset))
