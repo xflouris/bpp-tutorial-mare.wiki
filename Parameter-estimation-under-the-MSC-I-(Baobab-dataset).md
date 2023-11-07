@@ -495,3 +495,5 @@ Species tree network with taus and thetas:
   <td>0.977787</td>
 </tr>
 </table>
+
+![](https://github.com/xflouris/bpp-tutorial-mare/blob/main/figs/baobab-msci-final.png)
