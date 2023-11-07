@@ -112,3 +112,89 @@ z              13     N/A     N/A      10   Mirrored hybridization node [Hybrid 
 ```
 indicate that node `z` is a so-called "hybridization" node, and has two parents (hence listed twice), node e and y with indices 11 and 10.
 Furthermore, it defines the parameter `phi_z : e -> z` ($\varphi_z$) as the proportion of genetic information in **z** originating from ancestor **e**.
+
+The next part provides a description of the values printed on screen during the MCMC run. BPP prints many values on screen which we can cluster into three categories:
+
+    The first column is a progress indicator with the percentage of the the completed MCMC run. Negative progress means we are still in the burn-in.
+    The next block of columns shows the acceptance proportions for each activated MCMC move. In our case we have seven active proposals.
+    The remaining columns indicate information about the chain at that point in the run. Those are running means for three thetas and three taus, the phi parameter, the sum of gene tree log-densities, and the mean log-likelihood.
+
+Since finetune was set to 1, BPP optimizes step-length values during burn-in, such that acceptance proportions (Pjump) are around 30%.
+
+BPP typically does four rounds of optimization and prints on screen the Current Pjump (acceptance proportions for each enabled MCMC move at that step), Current finetune (step-length/tuning parameters at that step) and New finetune (the new optimized tuning parameter values).
+
+```
+-*- Terms index -*-
+
+  Prgs: progress of MCMC run (negative progress means burnin)
+  Gage: gene-tree age proposal
+  Gspr: gene-tree SPR proposal
+   th1: species tree theta proposal  (sliding window)
+   thg: species tree theta proposal  (gibbs sampler)
+   tau: species tree tau proposal
+   mix: mixing proposal
+   phi: MSCi phi parameter proposal
+theta1: mean theta of node 1
+theta2: mean theta of node 2
+theta3: mean theta of node 4
+  tau1: mean tau of node 6
+  tau2: mean tau of node 7
+  tau3: mean tau of node 8
+  phi1: mean of phi_z : e -> z
+log-PG: log-probability of gene trees (MSCi)
+ log-L: mean log-L of observing data
+
+     |       Acceptance proportions       |
+Prgs | Gage Gspr  th1  thg  tau  mix  phi | theta1 theta2 theta3    tau1   tau2   tau3    phi1       log-PG          log-L
+--------------------------------------------------------------------------------------------------------------------------
+ -15%  0.33 0.03 0.17 1.00 0.09 0.24 0.73   0.0060 0.0052 0.0058  0.0114 0.0051 0.0049  0.6152   3488.90330  -451081.14132  1:36
+
+                      Gage    Gspr     th1     tau     mix lrht     phi   pi qmat alfa mubr nubr mu_i nu_i brte mrte mr_i
+Current Pjump:     0.33219 0.03283 0.17128 0.08761 0.24140   -  0.72824   -    -    -    -    -    -    -    -  - - 
+Current finetune:  0.02000 0.02000 0.02000 0.02000 0.02000   -  0.02000   -    -    -    -    -    -    -    -  - - 
+New finetune:      0.02257 0.00203 0.01082 0.00544 0.01564   -  0.08630   -    -    -    -    -    -    -    -  - - 
+
+ -10%  0.33 0.28 0.24 1.00 0.09 0.34 0.28   0.0059 0.0053 0.0045  0.0128 0.0050 0.0049  0.7913   3514.25106  -451079.25169  3:09
+
+                      Gage    Gspr     th1     tau     mix lrht     phi   pi qmat alfa mubr nubr mu_i nu_i brte mrte mr_i
+Current Pjump:     0.33106 0.27835 0.23809 0.09497 0.34304   -  0.27924   -    -    -    -    -    -    -    -  - - 
+Current finetune:  0.02257 0.00203 0.01082 0.00544 0.01564   -  0.08630   -    -    -    -    -    -    -    -  - - 
+New finetune:      0.02536 0.00186 0.00834 0.00160 0.01835   -  0.07945   -    -    -    -    -    -    -    -  - - 
+
+  -5%  0.33 0.29 0.22 1.00 0.09 0.27 0.37   0.0059 0.0054 0.0042  0.0128 0.0049 0.0048  0.6972   3530.20998  -451076.02058  4:41
+
+                      Gage    Gspr     th1     tau     mix lrht     phi   pi qmat alfa mubr nubr mu_i nu_i brte mrte mr_i
+Current Pjump:     0.33236 0.29368 0.21908 0.09359 0.27448   -  0.36932   -    -    -    -    -    -    -    -  - - 
+Current finetune:  0.02536 0.00186 0.00834 0.00160 0.01835   -  0.07945   -    -    -    -    -    -    -    -  - - 
+New finetune:      0.02864 0.00181 0.00586 0.00047 0.01657   -  0.10219   -    -    -    -    -    -    -    -  - - 
+
+   0%  0.33 0.30 0.28 1.00 0.11 0.32 0.25   0.0058 0.0053 0.0044  0.0127 0.0049 0.0048  0.7393   3539.09995  -451075.53289  6:14
+
+                      Gage    Gspr     th1     tau     mix lrht     phi   pi qmat alfa mubr nubr mu_i nu_i brte mrte mr_i
+Current Pjump:     0.33020 0.29756 0.28169 0.11134 0.32016   -  0.25404   -    -    -    -    -    -    -    -  - - 
+Current finetune:  0.02864 0.00181 0.00586 0.00047 0.01657   -  0.10219   -    -    -    -    -    -    -    -  - - 
+New finetune:      0.03208 0.00180 0.00545 0.00016 0.01789   -  0.08457   -    -    -    -    -    -    -    -  - - 
+
+   5%  0.33 0.30 0.30 1.00 0.31 0.29 0.32   0.0059 0.0053 0.0046  0.0129 0.0049 0.0048  0.7542   3486.84327  -451077.55639  7:45
+  10%  0.33 0.30 0.30 1.00 0.31 0.29 0.32   0.0059 0.0054 0.0045  0.0129 0.0049 0.0048  0.7511   3564.01626  -451078.02889  9:16
+  15%  0.33 0.30 0.30 1.00 0.31 0.29 0.31   0.0060 0.0054 0.0045  0.0130 0.0049 0.0048  0.7548   3517.70990  -451078.44984  10:47
+  20%  0.33 0.30 0.30 1.00 0.31 0.29 0.31   0.0060 0.0054 0.0046  0.0129 0.0049 0.0048  0.7557   3490.34447  -451077.35747  12:18
+  25%  0.33 0.30 0.30 1.00 0.31 0.29 0.31   0.0059 0.0054 0.0046  0.0129 0.0049 0.0048  0.7509   3602.72813  -451077.43202  13:50
+  30%  0.33 0.30 0.30 1.00 0.31 0.29 0.31   0.0059 0.0054 0.0046  0.0129 0.0049 0.0048  0.7350   3432.03562  -451077.14178  15:22
+  35%  0.33 0.30 0.30 1.00 0.31 0.29 0.31   0.0059 0.0053 0.0046  0.0129 0.0049 0.0048  0.7408   3561.99814  -451077.29796  16:54
+  40%  0.33 0.30 0.30 1.00 0.31 0.29 0.31   0.0059 0.0053 0.0046  0.0129 0.0049 0.0048  0.7412   3477.84331  -451077.64278  18:24
+  45%  0.33 0.30 0.31 1.00 0.31 0.29 0.31   0.0059 0.0053 0.0046  0.0129 0.0049 0.0048  0.7419   3486.80273  -451077.69558  19:54
+  50%  0.33 0.30 0.31 1.00 0.31 0.29 0.31   0.0059 0.0053 0.0045  0.0129 0.0049 0.0048  0.7388   3490.16155  -451077.61576  21:24
+  55%  0.33 0.30 0.31 1.00 0.31 0.29 0.32   0.0059 0.0053 0.0045  0.0129 0.0049 0.0048  0.7373   3561.85026  -451077.55938  22:53
+  60%  0.33 0.30 0.31 1.00 0.31 0.29 0.32   0.0059 0.0053 0.0045  0.0129 0.0049 0.0048  0.7380   3471.39068  -451077.57292  24:22
+  65%  0.33 0.30 0.31 1.00 0.31 0.29 0.31   0.0059 0.0053 0.0046  0.0129 0.0049 0.0048  0.7419   3567.61622  -451077.57735  25:52
+  70%  0.33 0.30 0.31 1.00 0.31 0.29 0.31   0.0059 0.0053 0.0045  0.0129 0.0049 0.0048  0.7415   3512.21047  -451077.57208  27:22
+  75%  0.33 0.30 0.31 1.00 0.31 0.29 0.32   0.0059 0.0053 0.0045  0.0129 0.0049 0.0048  0.7406   3530.11977  -451077.47915  28:51
+  80%  0.33 0.30 0.31 1.00 0.31 0.29 0.32   0.0059 0.0053 0.0045  0.0129 0.0049 0.0048  0.7408   3537.81319  -451077.57156  30:21
+  85%  0.33 0.30 0.31 1.00 0.31 0.29 0.32   0.0059 0.0053 0.0045  0.0129 0.0049 0.0048  0.7423   3496.64198  -451077.52301  31:50
+  90%  0.33 0.30 0.31 1.00 0.30 0.29 0.32   0.0059 0.0053 0.0045  0.0129 0.0049 0.0048  0.7419   3516.19002  -451077.51560  33:20
+  95%  0.33 0.30 0.31 1.00 0.30 0.29 0.32   0.0059 0.0053 0.0045  0.0129 0.0049 0.0048  0.7427   3511.66455  -451077.49108  34:50
+ 100%  0.33 0.30 0.31 1.00 0.30 0.29 0.32   0.0059 0.0053 0.0045  0.0129 0.0049 0.0048  0.7432   3475.75176  -451077.54794  36:19
+
+36:19 spent in MCMC
+```
