@@ -1,4 +1,4 @@
-BPP implements two models of gene flow, the mutlispecies coalescent with introgression (MSC-I) and the multispecies coalescent with migration (MSC-M) model.
+BPP implements two models of gene flow, the **mutlispecies coalescent with introgression** (MSC-I) (see Flouri et al. 2020) and the **multispecies coalescent with migration** (MSC-M) model (see Flouri et al. 2023).
 
 ## Multispecies coalescent with introgression (MSC-I) model
 
@@ -133,3 +133,15 @@ migration = 2
 In the above example, $M_{SC}$ is applied to all loci with the default prior $G(2,200)$, but $M_{AC}$ varies among loci according to the shape parameter $\alpha_M = 5$, and the mean rate for all loci $\overline{M}_{AC}$ is assigned the gamma prior $G(2,100)$.
 
 #### Next: [Demo 3: Parameter estimation under the MSC-I (Baobab dataset)](Parameter-estimation-under-the-MSC-I-(Baobab-dataset))
+
+## References
+
+* Flouri T., Jiao X., Rannala B., Yang Z. (2020)
+**A Bayesian Implementation of the Multispecies Coalescent Model with Introgression for Phylogenomic Analysis.**
+*Molecular Biology and Evolution*, 37(4):1211-1223.
+doi:[10.1093/molbev/msz296](https://doi.org/10.1093/molbev/msz296)
+
+* Flouri T., Jiao X., Huang J., Rannala B., Yang Z. (2023)
+**Efficient Bayesian inference under the multispecies coalescent with migration.**
+*Proceedings of the National Academy of Sciences*, 120(44):e2310708120.
+doi:[10.1073/pnas.2310708120](https://doi.org/10.1073/pnas.2310708120)
