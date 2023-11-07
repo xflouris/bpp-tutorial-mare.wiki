@@ -537,3 +537,7 @@ Species tree network with taus and thetas:
 </table>
 
 ![](https://github.com/xflouris/bpp-tutorial-mare/blob/main/figs/baobab-msci-final.png)
+
+### Additional options
+
+See the theta models regarding population size parameters. See page 28 of the [BPP manual](https://github.com/bpp/bpp/blob/master/bpp4DOC.pdf)
