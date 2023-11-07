@@ -152,6 +152,8 @@ The prior for the the root node &tau; is:
 tauprior = gamma a b           # Gamma(a,b)
 tauprior = invgamma a b        # Inverse-Gamma(a,b)
 ```
+Inverse-Gamma is used by default if the distribution is not specified (e.g. thetaprior = a b)
+
 In our demo, we use a diffuse prior by setting the shape a=2, and we adjust the rate parameter (b) to reflect the mean (a/b).
 
 ![](https://github.com/xflouris/bpp-tutorial-mare/blob/main/figs/plot-prior.png)
