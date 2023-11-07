@@ -1,28 +1,53 @@
 ## Running BPP
 
-Run two analyses in order to ensure convergence
-
+Connect to the Crop Diversity HPC
 ```bash
-mkdir -p A00/R1 A00/R2
-cd A00/R1
-bpp --cfile ../../baobap.A00.ctl
-cd ../R2
-bpp --cfile ../../baobap.A00.ctl
+ssh username@gruffalo.cropdiversity.ac.uk
 ```
 
-If you are running BPP on the UK Crop Diversity HPC then use the following commands:
+If you have not obtained the dataset, follow the instructions [Installation](Installation) instructions in the [Obtaining the tutorial files](Installation#obtaining-the-tutorial-files) section.
+
+``
+Create the appropriate folders and copy the control file:
 ```bash
-ssh gruffalo.cropdiversity.ac.uk
 cd scratch
-mkdir -p MARE/BPP/baobab/A00/R1 MARE/BPP/baobab/A00/R2
-cd MARE/BPP/baobab/
-srun --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=1G --partition=short --pty bash
+mkdir -p bpp-runs/A00
+cd bpp-runs/A00
+cp ~/baobab/A00/baobab.A00.ctl .
 ```
-to start a session on a compute node. Now, run BPP using the `--no-pin` argument to disable core pinning.
+Now open the control file and edit the path to the sequence and map file, so that it looks like that:
+
+```
+ seqfile = /home/username/baobab/baobab.phy
+Imapfile = /home/username/baobab/baobab.map
+```
+You can use the available editors to open the file, e.g.
+```bash
+# vi/vim editor
+vi baobab.A00.ctl
+
+#emacs
+emacs baobab.A00.ctl
+
+# nano or pico
+nano baobab.A00.ctl
+pico baobab.A00.ctl
+```
+
+Finally, run bpp on a compute node:
 
 ```bash
-bpp --cfile 
+srun --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=1G --partition=short --pty bash
+bpp --cfile baobab.A00.ctl
 ```
+If BPP you run into problems with core pinning, or BPP exits with the error: "Error whiel pinning thread to core." then try running BPP with the `--no-pin` option:
+
+```bash
+bpp --no-pin --cfile baobab.A00.ctl
+```
+
+Typically, we need to run at least two analyses in order to check for convergence. We will compare runs when they finish.
+
 
 ## Output screen
 
