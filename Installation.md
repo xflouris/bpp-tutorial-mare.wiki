@@ -41,11 +41,13 @@ tar zxvf bpp-4.7.0-linux-x86_64.tar.gz
 ```bash
 wget https://github.com/bpp/bpp/releases/download/v4.7.0/bpp-4.7.0-linux-aarch64.tar.gz
 tar zxvf bpp-4.7.0-linux-aarch64.tar.gz
+```
 
 * For a **GNU/Linux ppc64le** system:
 ```bash
 wget https://github.com/bpp/bpp/releases/download/v4.7.0/bpp-4.7.0-linux-ppc64le.tar.gz
 tar zxvf bpp-4.7.0-linux-ppc64le.tar.gz
+```
 
 * For a **Mac with an Apple Silicon CPU**:
 ```bash
