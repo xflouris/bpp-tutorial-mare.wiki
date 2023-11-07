@@ -78,14 +78,14 @@ cp bpp-4.7.0-linux-x86_64/bin/bpp $HOME/bin
 export PATH=$PATH:$HOME/bin
 ```
 
-If using BASH, you can include the $HOME/bin folder in the path permanently by adding an entry to your `.bashrc` file:
+If using BASH, you can include the `$HOME/bin` folder in the path permanently by adding an entry to your `.bashrc` file:
 ```bash
 echo 'PATH=$PATH:$HOME/bin' >> $HOME/.bashrc
 ```
 
 ### Using the crop diversity HPC
 
-Connect to the HPC via ssh, and install the BPP program by creating a $HOME/bin folder, copying the bpp binary there, and adding the folder to $PATH. **Note**: the command modifying the `.bashrc` file has to be ran only once. Do not execute that line if you are re-doing the steps.
+Connect to the HPC via ssh, and install the BPP program by creating a `$HOME/bin` folder, copying the bpp binary there, and adding the folder to `$PATH`. **Note**: the command modifying the `.bashrc` file has to be ran only once. Do not execute that line if you are re-doing the steps.
 
 ```bash
 # connect to the login node
