@@ -100,6 +100,9 @@ bpp --cfile ../../baobab.reduced.A01.ctl
 ```
 
 ### Using the crop diversity HPC
+
+Connect to the HPC via ssh, and install the BPP program by creating a $HOME/bin folder, copying the bpp binary there, and adding the folder to $PATH. **Note**: the command modifying the `.bashrc` file has to be ran only once. Do not execute that line if you are re-doing the steps.
+
 ```bash
 # connect to the login node
 ssh username@gruffalo.cropdiversity.ac.uk
