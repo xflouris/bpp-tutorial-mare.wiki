@@ -26,6 +26,7 @@
 
 ## [Models of gene flow](Models-of-gene-flow)
 * [Multispecies coalesscent with introgression (MSC-I) model](Models-of-gene-flow#multispecies-coalescent-with-introgression-msc-i-model)
+* [Multispecies coalescent with migration (MSC-M) model](Models-of-gene-flow#multispecies-coalescent-with-migration-msc-m-model)
 
 ## [Parallelization and checkpointing](Parallelization-and-checkpointing)
 
