@@ -14,7 +14,7 @@ SampleName5  SpeciesName
 ```
 The delimiter between `SampleName` and `SpeciesName` may be space(s), tab(s) or a mixture of the two characters. 
 
-See the [Imap file](https://raw.githubusercontent.com/bpp/bpp-tutorial/master/data/phryno5s.Imap.txt) for the Horned Lizards.
+See the [Imap file](https://raw.githubusercontent.com/xflouris/bpp-tutorial-mare/main/data/baobab.map.txt) for the Baobab dataset.
 
 
 ## Sequence file
