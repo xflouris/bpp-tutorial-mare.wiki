@@ -85,7 +85,7 @@ BPP implements two flavours of the MSC-M model:
 1. A basic MSC-M model with gamma priors on migration rates
 2. A model of variable migration rates among loci.
 
-We use the same control file as for the A00 MSC as the MSC-M model uses a binary species tree, and we specify migrations on the species tree using the keyword `migration` and the optional keyword `migprior`.
+We use the same control file as for the A00 MSC model. A binary species tree is specified in the newick format, using labels for internal nodes, and those labels are used later in the control file to identify source and target populations involved in migration. We specify migrations on the species tree using the keyword `migration` and the optional keyword `migprior`. 
 
 ### Basic MSC-M model and gamma priors on migration rates
 
@@ -120,4 +120,3 @@ migration = 2
 the priors are *M<sub>AC</sub>* ~ Gamma(2,100) with the prior mean 0.02 and *M<sub>SC</sub>* ~ G(2,200) from the default prior specified by `migprior`.
 
 
-A binary species tree is specified in the newick format, using labels for internal nodes, and those labels are used later in the control file to identify source and target populations involved in migration
