@@ -61,8 +61,8 @@ The second part of the tutorial will deal with estimating the parameters of the 
 
 For all BPP analyses there are three necessary input files:
 
-1. The **Imap file** which contains the information about the assignment of samples to species
+1. The **control file** that contains all the parameters for the analysis and the paths to input and output files
 
 2. The **Sequence file** that contains the aligned sequences
 
-3. The **control file** that contains all the parameters for the analysis and the paths to input and output files
+3. The **Imap file** which contains the information about the assignment of samples to species
