@@ -28,6 +28,8 @@
 * [Multispecies coalesscent with introgression (MSC-I) model](Models-of-gene-flow#multispecies-coalescent-with-introgression-msc-i-model)
 * [Multispecies coalescent with migration (MSC-M) model](Models-of-gene-flow#multispecies-coalescent-with-migration-msc-m-model)
 
+## [Demo: Parameter estimation under the MSC-I (Baobab dataset)](https://github.com/xflouris/bpp-tutorial-mare/wiki/Parameter-estimation-under-the-MSC-I-(Baobab-dataset))
+
 ## [Parallelization and checkpointing](Parallelization-and-checkpointing)
 
 ## [Contact, questions, support](Contact-questions-support)
