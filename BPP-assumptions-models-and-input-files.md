@@ -57,6 +57,8 @@ In this tutorial we will be working with methods **A00** and **A01**. In the fir
 
 The second part of the tutorial will deal with estimating the parameters of the model in the presence of gene flow.
 
+**Note**: A species delimitation tutorial is also available [here](https://github.com/bpp/bpp-tutorial/)
+
 ## Input files:
 
 For all BPP analyses there are three necessary input files:
