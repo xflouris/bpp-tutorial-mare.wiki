@@ -13,9 +13,9 @@ Loci should be evolving neutrally, implying that their gene trees are not affect
 
 Despite this assumption, protein-coding genes appear to be useable for BPP analysis even if they show obvious evidence of purifying selection. Most proteins perform similar functions in closely related species and the main effect of purifying selection on nonsynonymous mutations is a reduction of the neutral mutation rate for the locus. Studies comparing species trees inferred using exons and using introns or noncoding DNA gave highly consistent results between the two kinds of data ([Shi and Yang, 2018](https://doi.org/10.1093/molbev/msx277)). Nevertheless, it is prudent to analyze non-coding and coding regions of the genome as separate data sets.
 
-### 4. All loci evolve clock-like
-
-Currently, BPP assumes a constant rate over time (the molecular clock). This a suitable assumption for analyzing closely related species with sequence divergences below ∼10%.
+### 4. All loci evolve clock-like (default option)
+By default BPP assumes a constant rate over time (the molecular clock). This a suitable assumption for analyzing closely related species with sequence divergences below ∼10%.
+However, BPP implements more general susbstitution models such as the general time reversible model (GTR), and relaxed clocks to allow the rate to vary among species. This allows the estimation of species divergence and ancestral population sizes using genomic sequences sampled from contemporary species when the strict clock assumption is violated (Flouri et al. 2022).
 
 ## MSC model
 
@@ -68,3 +68,11 @@ For all BPP analyses there are three necessary input files:
 3. The **Imap file** which contains the information about the assignment of samples to species
 
 #### Next: [Control file format and options](Control-file-format-and-options)
+
+***
+## References
+
+* Flouri T., Huang J., Jiao X., Kapli P., Rannala B., Yang Z. (2022)
+**Bayesian Phylogenetic Inference using Relaxed-clocks and the Multispecies Coalescent.**
+*Molecular Biology and Evolution*, 39(8).
+doi:[10.1093/molbev/msac161](https://doi.org/10.1093/molbev/msac161)
