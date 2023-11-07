@@ -48,8 +48,8 @@ BPP implements four methods for analyzing multi-locus sequence data. They can be
   </tr>
   <tr>
     <td align="center"><b>1</b></td>
-    <td><b>A10.</b> &nbsp; Species delimitation using a ﬁxed guide tree</td>
-    <td><b>A11.</b> &nbsp; Joint species delimitation and species-tree inference or unguided species delimitation</td>
+    <td><b>A10.</b> &nbsp; Species delimitation using a ﬁxed guide tree (Yang and Rannala, 2010; Rannala and Yang, 2013)</td>
+    <td><b>A11.</b> &nbsp; Joint species delimitation and species-tree inference or unguided species delimitation (Yang and Rannala, 2014)</td>
   </tr>
 </table>
 
@@ -92,6 +92,11 @@ doi:[10.1093/molbev/msac161](https://doi.org/10.1093/molbev/msac161)
 *Proceedings of the National Academy of Sciences*, 120(44):e2310708120.
 doi:[10.1073/pnas.2310708120](https://doi.org/10.1073/pnas.2310708120)
 
+* Rannala B., Yang Z. (2013)
+**Improved reversible jump algorithms for Bayesian species delimitation.**
+*Genetics*, 194:245-253.
+doi:[10.1534/genetics.112.149039](http://dx.doi.org/10.1534/genetics.112.149039)
+
 * Rannala B., Yang Z. (2017)
 **Efficient Bayesian Species Tree Inference under the Multispecies Coalescent.**
 *Systematic Biology*, 66(5):823-842.
@@ -102,4 +107,12 @@ doi:[0.1093/sysbio/syw119](http://dx.doi.org/0.1093/sysbio/syw119)
 *Genetics*, 164:1645-1656.
 Available at: [http://www.genetics.org/content/164/4/1645.long](http://www.genetics.org/content/164/4/1645.long)
 
+* Yang Z., Rannala B. (2010)
+**Bayesian species delimitation using multilocus sequence data.**
+*Proceedings of the National Academy of Sciences*, 107(20):9264-9269.
+doi:[10.1073/pnas.0913022107](http://dx.doi.org/10.1073/pnas.0913022107)
 
+* Yang Z., Rannala B. (2014)
+**Unguided species delimitation using DNA sequence data from multiple loci.**
+*Molecular Biology and Evolution*, 31(12):3125-3135.
+doi:[10.1093/molbev/msu279](http://dx.doi.org/10.1093/molbev/msu279)
