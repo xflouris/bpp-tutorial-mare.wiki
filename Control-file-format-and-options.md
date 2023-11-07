@@ -158,8 +158,8 @@ You can use for example R to visualize the distributions and to calculate the 95
 
 ```R
 # For gamma distribution
-a <- 2; b <- 2000
-curve(dgamma(x,a,b), from=0, to=0.01)
+a <- 3; b <- 300
+curve(dgamma(x,a,b), from=0, to=0.03)
 qgamma(c(0.025, 0.975), a, b)      # calculates the 95% interval
 
 # For inverse gamma distribution
