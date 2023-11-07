@@ -67,10 +67,10 @@ See an example [sequence file](https://raw.githubusercontent.com/xflouris/bpp-tu
 seed =  -1
 
 # input and output files
-seqfile  = baobab.reduced.A01.ctl  # sequence file (per-locus alignments)
-Imapfile = baobab.6taxa.map        # assignments of samples to species
-outfile  = out.baobab.A01.1.txt    # output log file
-mcmcfile = mcmc.baobab.A01.1.txt   # file to log mcmc samples
+seqfile  = baobab.phy     # sequence file (per-locus alignments)
+Imapfile = baobab.map     # assignments of samples to species
+outfile  = out.A01.txt    # output log file
+mcmcfile = mcmc.A01.txt   # file to log mcmc samples
 
 # Selection of analysis type by setting options "speciesdelimitation" and "speciestree"
 # A00 - estimation of parameters on fixed phylogeny
@@ -108,9 +108,12 @@ speciesmodelprior = 1         * 0: uniform labeled histories; 1:uniform rooted t
 # theta and gamma priors
  thetaprior = 2 0.01 e         # Inverse-Gamma(a, b) for theta
  tauprior   = 3 0.07           # Inverse-Gamma(a, b) for root tau
+
 # equivalently, we could have used:
 # thetaprior = invgamma 2 0.01 e
 # tauprior   = invgamma 3 0.07
+
+# gamma priors are also available
 #thetaprior = gamma 3 300     # Gamma(a,b) for theta
 #tauprior   = gamma 3 85      # Gamma(a,b) for root tau
 
