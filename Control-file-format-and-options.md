@@ -172,4 +172,6 @@ curve(dinvgamma(x,a,b), from=0, to=0.01)
 qinvgamma(c(0.025, 0.975), a, b)   # calculates the 95% interval
 ```
 
+Small $\alpha$ values (e.g. 2,3) represent diffuse priors while larger values like 10,20,100 represent informative priors.
+
 #### Next: [Demo 1: A01](Species-tree-inference-(Baobab-dataset))
