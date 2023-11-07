@@ -52,14 +52,14 @@ Typically, we need to run at least two analyses in order to check for convergenc
 ## Output screen
 
 Output shown on screen is also logged in the file specified by the `outfile` option in the control file. 
-See a sample [output file](https://raw.githubusercontent.com/bpp/bpp-tutorial-mare/master/data/out.txt) for the Baobap dataset.
+See a sample [output file](https://raw.githubusercontent.com/bpp/bpp-tutorial-mare/master/output/out.baobab.A00.txt) for the Baobap dataset.
 
 **The first part of the output summarizes the input data**. In particular there is a short description of the data for each locus, followed by the alignments in compressed form : i.e. sites with the same likelihood according to the specified substitution model are collapsed into a single site and a weight (number of times observed) is set for each such cluster of sites.
 
 ```
 Analysis started at: Mon Nov  6 00:06:43 2023
 Using BPP version: 4.7.0
-Command: /home3/tomas/GIT/bpp/src/bpp --cfile stree.ctl 
+Command: /home3/tomas/GIT/bpp/src/bpp --cfile baobab.A00.ctl 
 
 Seed: 952213885 (randomly generated)
 
