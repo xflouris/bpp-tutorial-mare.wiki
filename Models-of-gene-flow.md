@@ -18,4 +18,59 @@ The following illustration shows an example of an MSC-I model with one embedded 
 
 ![](https://github.com/xflouris/bpp-tutorial-mare/blob/main/figs/msci-example.png)
 
+### Specifying an MSC-I model
+
+Even with a single introgression event, constructing an extended newick format for the MSC-I model can be tedious. BPP provides a simple tool for specifying the introgression events on a binary species tree using source and target branches, and prints out the extended newick notation for the MSC-I model.
+The command works by providing a text file with the specifications of the model, an
+
+```bash
+bpp --msci-create msci.txt
+```
+
+The following block `msci.txt` file provides the instructions for constructing model (a).
+```
+tree (A,(B,C));
+define T as B,C
+define R as A,B
+hybridization R A, T C as S H tau=yes,yes phi=0.10
+```
+Another way of producing model (a) is to specify the inner node labels directly on the species tree instead of using the `define` directives:
+```
+tree (A,(B,C)T)R;
+hybridization R A, T C as S H tau=yes,yes phi=0.10
+```
+We can construct model (b) using the following definition:
+```
+tree (A,(B,C)T)R;
+hybridization R A, T C as S H tau=no,yes phi=0.10
+```
+
+For model (c):
+```
+tree (A,(B,C)T)R;
+hybridization R A, T C as S H tau=no,no phi=0.4
+```
+
+For model (d):
+```
+tree (A,B)R;
+bidirection A R, B R as X Y phi=0.1,0.2
+```
+
+Below you can see the newick formats for the four models:
+```
+Model A: ((H[&phi=0.100000,tau-parent=yes],A)S, (B,(C)H[&phi=0.900000,tau-parent=yes])T)R;
+Model B: ((H[&phi=0.100000,tau-parent=no],A)S, (B,(C)H[&phi=0.900000,tau-parent=yes])T)R;
+Model C: ((H[&phi=0.400000,tau-parent=no],A)S, (B,(C)H[&phi=0.600000,tau-parent=no])T)R;
+Model D: ((A,Y[&phi=0.200000])X, (B,X[&phi=0.100000])Y)R;
+```
+
+### BPP Control file
+
+We use the same control file as for the A00 MSC analyses with the following two changes:
+
+1. We specify the MSC-I model instead of a binary tree for the `species&tree` tag.
+
+2. We introduce a new keyword `phiprior = a b` which specifies a Beta(a,b) prior for the introgression probability parameter.
+
 ![](https://github.com/xflouris/bpp-tutorial-mare/blob/main/figs/msci-mscm.png)
