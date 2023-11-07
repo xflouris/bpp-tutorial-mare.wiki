@@ -73,4 +73,12 @@ We use the same control file as for the A00 MSC analyses with the following two 
 
 2. We introduce a new keyword `phiprior = a b` which specifies a Beta(a,b) prior for the introgression probability parameter.
 
+## Multispecies coalescent with migration (MSC-M) model
+
+In contrast to the MSC-I model, the MSC-M model (or isolation-with-migration model) allows for continuous migration between populations or species. The following figure illustrates the differences between the MSC-I and the MSC-M model in terms of model specification, parameters and the embedded gene trees.
+
 ![](https://github.com/xflouris/bpp-tutorial-mare/blob/main/figs/msci-mscm.png)
+
+From left to right: (a) MSC-I model, (b) MSC-M model, (c) MSC-I model from (a) with an embedded gene tree, (d) MSC-M model from (b) with embedded gene tree.
+
+A binary species tree is specified in the newick format, using labels for internal nodes, and those labels are used later in the control file to identify source and target populations involved in migration
