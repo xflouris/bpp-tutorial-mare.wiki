@@ -2,7 +2,40 @@ In this demo we will infer the parameters for the MSC-I model with the following
 
 ![](https://github.com/xflouris/bpp-tutorial-mare/blob/main/figs/baobab-msci.png)
 
-To create the newick format for the MSC-I model you can use the BPP `--msci-create` utility. Create a file called `baobab-msci.txt` and use the following specifications to define the MSC-I model:
+Connect to the Crop Diversity HPC
+```bash
+ssh username@gruffalo.cropdiversity.ac.uk
+```
+
+If you have not obtained the dataset, follow the instructions [Installation](Installation) instructions in the [Obtaining the tutorial files](Installation#obtaining-the-tutorial-files) section.
+
+Create the appropriate folders and copy the control file:
+```bash
+cd scratch
+mkdir -p bpp-runs/A00
+cd bpp-runs/A00
+cp ~/baobab/A00/baobab.A00.msci.ctl .
+```
+Now open the control file and edit the path to the sequence and map file, so that it looks like that:
+
+```
+ seqfile = /home/username/baobab/baobab.phy
+Imapfile = /home/username/baobab/baobab.map
+```
+You can use the available editors to open the file, e.g.
+```bash
+# vi/vim editor
+vi baobab.A00.ctl
+
+#emacs
+emacs baobab.A00.ctl
+
+# nano or pico
+nano baobab.A00.ctl
+pico baobab.A00.ctl
+```
+
+To create the newick format for the MSC-I model you can use the BPP `--msci-create` utility. Create a file called `baobab-msci-defs.txt` and use the following specifications to define the MSC-I model:
 
 ```
 tree (Smic,(Agre,(Adig,(Arub,(Agra,Amad)e)d)c)b)a;
@@ -11,7 +44,7 @@ hybridization d Arub, e Amad as y z tau=yes,yes phi=0.1
 
 and run the `--msci-create` switch:
 ```bash
-bpp --cfile baobab-msci.txt
+bpp --msci-create baobab-msci-defs.txt
 ```
 
 You should obtain the following newick string:
@@ -19,8 +52,7 @@ You should obtain the following newick string:
 (Smic, (Agre,(Adig,((z[&phi=0.100000,tau-parent=yes],Arub)y,(Agra,(Amad)z[&phi=0.900000,tau-parent=yes])e)d)c)b)a;
 ```
 
-
-Next, we will use the following control file for the inference:
+We will use the following control file for the inference (which already includes the correct MSC-I model):
 
 ```
           seed =  -1
@@ -61,11 +93,19 @@ Next, we will use the following control file for the inference:
     #  threads = 4 1 1
 ```
 
-Name the control file as baobab-msci.ctl, and run BPP:
+Request a compute node and run BPP:
 ```bash
-bpp --cfile baobab-msci.ctl
+srun --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=1G --partition=short --pty bash
+bpp --cfile baobab.A00.msci.ctl
 ```
 
+If BPP you run into problems with core pinning, or BPP exits with the error: "Error whiel pinning thread to core." then try running BPP with the `--no-pin` option:
+
+```bash
+bpp --no-pin --cfile baobab.A00.ctl
+```
+
+Typically, we need to run at least two analyses in order to check for convergence. We will compare runs when they finish.
 
 The first part of the output is similar to the [output of the A00 run for the MSC model](Parameter-estimation-under-the-MSC-(Baobab-dataset)#output-screen). In addition, it includes a table detailing the node relationships within the species tree, as well as information on nodes participating in hybridization or introgression events.
 
