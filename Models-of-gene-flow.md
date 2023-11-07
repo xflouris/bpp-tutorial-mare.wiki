@@ -81,4 +81,43 @@ In contrast to the MSC-I model, the MSC-M model (or isolation-with-migration mod
 
 From left to right: (a) MSC-I model, (b) MSC-M model, (c) MSC-I model from (a) with an embedded gene tree, (d) MSC-M model from (b) with embedded gene tree.
 
+BPP implements two flavours of the MSC-M model:
+1. A basic MSC-M model with gamma priors on migration rates
+2. A model of variable migration rates among loci.
+
+We use the same control file as for the A00 MSC as the MSC-M model uses a binary species tree, and we specify migrations on the species tree using the keyword `migration` and the optional keyword `migprior`.
+
+### Basic MSC-M model and gamma priors on migration rates
+
+Suppose we have the following balanced species tree:
+```
+species&tree = 4 A B C D
+                 2 2 2 2
+                 ((A,B)S, (C,D)T)R;
+
+migration = 2 200
+migration = 2
+            A C
+            S C
+```
+
+The `species&tree` specifies the binary species tree. Here *S* is the *AB* common ancestor, *T* is the *CD* commkon ancestor, while *R* is the *ABCD* ancestor. Not all internal nodes need to be labeled but those involved in migration have to be.
+The `migration` line specifies 2 migration events, from the source population *A* to the target population *C*, and from *S* to *C*, with migration rates *M<sub>AC</sub>* and *M<sub>SC</sub>*.
+
+The migration rate *M<sub>AC</sub>=m<sub>AC</sub>N<sub>C</sub>* is the expected number of immigrants in population *C* that are from population *A* per generation under the real-world view with time running forward, where *m<sub>AC</sub>* is the proportion of immigrants in population *C* that are from population *A*.
+
+The keyword `migprior` specifies a default gamma prior for all migration rates. Here, both *M<sub>AC</sub>* and *M<sub>SC</sub>* are assigned the gamma prior Gamma(2,200), with prior mean 2/200=0/01.
+
+Another possibility is to specify a gamma prior for each migration rate when the migration event is identified using the source and target populations, and this specification takes precedence. For example, if we specify
+
+```
+migprior = 2 200
+migration = 2
+            A C 2 100
+            S C
+```
+
+the priors are *M<sub>AC</sub>* ~ Gamma(2,100) with the prior mean 0.02 and *M<sub>SC</sub>* ~ G(2,200) from the default prior specified by `migprior`.
+
+
 A binary species tree is specified in the newick format, using labels for internal nodes, and those labels are used later in the control file to identify source and target populations involved in migration
