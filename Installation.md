@@ -83,22 +83,6 @@ If using BASH, you can include the $HOME/bin folder in the path permanently by a
 echo 'PATH=$PATH:$HOME/bin' >> $HOME/.bashrc
 ```
 
-### Obtaining the tutorial files
-
-```bash
-mkdir DEMO; cd DEMO
-wget https://github.com/xflouris/bpp-tutorial-mare/raw/master/data/baobab-reduced.tar.gz
-tar zxvf baobab-reduced.tar.gz
-cd baobab-reduced
-
-# Create two folders for running two independent analysis
-mkdir -p A01/R1 A11/R2
-
-# Execute one run
-cd A01/R1
-bpp --cfile ../../baobab.reduced.A01.ctl
-```
-
 ### Using the crop diversity HPC
 
 Connect to the HPC via ssh, and install the BPP program by creating a $HOME/bin folder, copying the bpp binary there, and adding the folder to $PATH. **Note**: the command modifying the `.bashrc` file has to be ran only once. Do not execute that line if you are re-doing the steps.
@@ -120,4 +104,12 @@ echo 'PATH=$PATH:$HOME/bin' >> $HOME/.bashrc      # only run this once
 # delete the temporary files
 rm -Rf bpp-4.7.0-linux-x86_64
 rm bpp-4.7.0-linux-x86_64.tar.gz
+```
+
+### Obtaining the tutorial files
+
+```bash
+wget https://github.com/xflouris/bpp-tutorial-mare/raw/main/data/baobab.tar.gz
+tar zxvf baobab.tar.gz
+rm baobab.tar.gz
 ```
