@@ -98,3 +98,23 @@ mkdir -p A01/R1 A11/R2
 cd A01/R1
 bpp --cfile ../../baobab.reduced.A01.ctl
 ```
+
+### Using the crop diversity HPC
+```bash
+# connect to the login node
+ssh username@gruffalo.cropdiversity.ac.uk
+
+# download and install BPP
+wget https://github.com/bpp/bpp/releases/download/v4.7.0/bpp-4.7.0-linux-x86_64.tar.gz
+tar zxvf bpp-4.7.0-linux-x86_64.tar.gz
+mkdir bin
+cp bpp-4.7.0-linux-x86_64/bin/bpp bin
+
+# include '$HOME/bin' in your PATH
+export PATH=$PATH:$HOME/bin
+echo 'PATH=$PATH:$HOME/bin' >> $HOME/.bashrc      # only run this once
+
+# delete the temporary files
+rm -Rf bpp-4.7.0-linux-x86_64
+rm bpp-4.7.0-linux-x86_64.tar.gz
+```
