@@ -67,12 +67,12 @@ bpp --cfile baobab-msci.ctl
 ```
 
 
-The first part of the output is similar to the [output of the A00 for the MSC model](Parameter-estimation-under-the-MSC-(Baobab-dataset)#output-screen). It also includes a table showing the parent node and daughter nodes associated with each node in the species tree, as well as information on nodes that participate in hybridization or introgression events.
+The first part of the output is similar to the [output of the A00 run for the MSC model](Parameter-estimation-under-the-MSC-(Baobab-dataset)#output-screen). In addition, it includes a table detailing the node relationships within the species tree, as well as information on nodes participating in hybridization or introgression events.
 
 ```
 Analysis started at: Mon Nov  6 19:44:02 2023
 Using BPP version: 4.7.0
-Command: /home3/tomas/GIT/bpp/src/bpp --cfile model3.ctl 
+Command: /home3/tomas/GIT/bpp/src/bpp --cfile baobab.A00.msci.ctl 
 
 Seed: 1740659697 (randomly generated)
 Species tree contains hybridization/introgression events.
