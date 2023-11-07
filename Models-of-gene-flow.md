@@ -102,11 +102,11 @@ migration = 2
 ```
 
 The `species&tree` specifies the binary species tree. Here *S* is the *AB* common ancestor, *T* is the *CD* commkon ancestor, while *R* is the *ABCD* ancestor. Not all internal nodes need to be labeled but those involved in migration have to be.
-The `migration` line specifies 2 migration events, from the source population *A* to the target population *C*, and from *S* to *C*, with migration rates *M<sub>AC</sub>* and *M<sub>SC</sub>*.
+The `migration` line specifies 2 migration events, from the source population $A$ to the target population $C$, and from $S$ to $C$, with migration rates $M_{AC}$ and $M_{SC}$.
 
-The migration rate *M<sub>AC</sub>=m<sub>AC</sub>N<sub>C</sub>* is the expected number of immigrants in population *C* that are from population *A* per generation under the real-world view with time running forward, where *m<sub>AC</sub>* is the proportion of immigrants in population *C* that are from population *A*.
+The migration rate $M_{AC}=m_{AC}N_C$ is the expected number of immigrants in population $C$ that are from population $A$ per generation under the real-world view with time running forward, where $m_{AC}$ is the proportion of immigrants in population $C$ that are from population $A$.
 
-The keyword `migprior` specifies a default gamma prior for all migration rates. Here, both *M<sub>AC</sub>* and *M<sub>SC</sub>* are assigned the gamma prior Gamma(2,200), with prior mean 2/200=0/01.
+The keyword `migprior` specifies a default gamma prior for all migration rates. Here, both $M_{AC}$ $M_{SC}$ are assigned the gamma prior $G(2,200)$, with prior mean 2/200=0/01.
 
 Another possibility is to specify a gamma prior for each migration rate when the migration event is identified using the source and target populations, and this specification takes precedence. For example, if we specify
 
@@ -117,6 +117,9 @@ migration = 2
             S C
 ```
 
-the priors are *M<sub>AC</sub>* ~ Gamma(2,100) with the prior mean 0.02 and *M<sub>SC</sub>* ~ G(2,200) from the default prior specified by `migprior`.
+the priors are $M_{AC} \sim G(2,100)$ with the prior mean 0.02 and $M_{SC} ~ G(2,200)$ from the default prior specified by `migprior`.
 
+### Model of variable migration rates among loci
+
+In this model, the migration rate $M_i$ at each locus $i$ varies according to a gamma distribution $M_i \sim G(\alpha_M,\alpha_M / \overline{M})$, with shape parameter $\alpha_M$ while the mean rate $\overline{M}$ is assigned the gamma prior $G(\alpha,\beta)$. Here $\alpha_M$ is a parameter that characterize the variation of $M_i$ among loci, with a small $\alpha_M$ (say 0.5 or 1) meaning highly variable rates among loci and a large $\alpha_M$ meaning nearly constant migration rates among loci (with $\alpha_M = \inf$ meaning that all loci have the same rate).
 
