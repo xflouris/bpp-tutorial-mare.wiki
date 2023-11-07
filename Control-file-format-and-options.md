@@ -153,7 +153,7 @@ In our demo, we use a diffuse prior by setting the shape a=2, and we adjust the 
 
 ![](https://github.com/xflouris/bpp-tutorial-mare/blob/main/figs/plot-prior.png)
 
-You can use for example R to visualize the distributions:
+You can use for example R to visualize the distributions and to calculate the 95% prior interval:
 
 
 ```R
