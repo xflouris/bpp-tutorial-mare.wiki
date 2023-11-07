@@ -66,3 +66,5 @@ For all BPP analyses there are three necessary input files:
 2. The **Sequence file** that contains the aligned sequences
 
 3. The **Imap file** which contains the information about the assignment of samples to species
+
+#### Next: [Control file format and options](Control-file-format-and-options)
