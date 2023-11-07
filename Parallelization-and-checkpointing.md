@@ -86,3 +86,4 @@ Checkpointing can be enabled using the option `checkpoint`. There are two format
 checkpoint = X      # Creates a single checkpoint after the X-th MCMC sample (including burnin)
 checkpoint = X Y    # Creates additional checkpoints every Y steps
 ```
+#### Next: [Contact, questions, support](Contact-questions-support)
