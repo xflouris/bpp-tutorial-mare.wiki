@@ -1,3 +1,27 @@
+In this demo we will infer the parameters for the MSC-I model with the following topology using the Baobabs dataset.
+
+![](https://github.com/xflouris/bpp-tutorial-mare/blob/main/figs/baobab-msci.png)
+
+To create the newick format for the MSC-I model you can use the BPP `--msci-create` utility. Create a file called `baobab-msci.txt` and use the following specifications to define the MSC-I model:
+
+```
+tree (Smic,(Agre,(Adig,(Arub,(Agra,Amad)e)d)c)b)a;
+hybridization d Arub, e Amad as y z tau=yes,yes phi=0.1
+```
+
+and run the `--msci-create` switch:
+```bash
+bpp --cfile baobab-msci.txt
+```
+
+You should obtain the following newick string:
+```
+(Smic, (Agre,(Adig,((z[&phi=0.100000,tau-parent=yes],Arub)y,(Agra,(Amad)z[&phi=0.900000,tau-parent=yes])e)d)c)b)a;
+```
+
+
+Next, we will use the following control file for the inference:
+
 ```
           seed =  -1
 
@@ -36,3 +60,9 @@
 
     #  threads = 4 1 1
 ```
+
+Name the control file as baobab-msci.ctl, and run BPP:
+```bash
+bpp --cfile baobab-msci.ctl
+```
+
