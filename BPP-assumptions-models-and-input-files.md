@@ -43,8 +43,8 @@ BPP implements four methods for analyzing multi-locus sequence data. They can be
   </tr>
   <tr>
     <td align="center"><b>0</b></td>
-    <td><b>A00.</b> &nbsp; Estimation of parameters under the multispecies coalescent model with or without gene flow</td>
-    <td><b>A01.</b> &nbsp; Inference of species tree when the assignment and delimitation are given</td>
+    <td><b>A00.</b> &nbsp; Estimation of parameters under the multispecies coalescent model with or without gene flow (Yang and Rannala, 2023; Flouri et al. 2020; Flouri et al. 2023)</td>
+    <td><b>A01.</b> &nbsp; Inference of species tree when the assignment and delimitation are given (Rannala and Yang, 2017; Flouri et al. 2018)</td>
   </tr>
   <tr>
     <td align="center"><b>1</b></td>
@@ -72,7 +72,34 @@ For all BPP analyses there are three necessary input files:
 ***
 ## References
 
+* Flouri T., Jiao X., Rannala B., Yang Z. (2018) 
+**Species Tree Inference with BPP using Genomic Sequences and the Multispecies Coalescent.**
+*Molecular Biology and Evolution*, 35(10):2585-2593.
+doi:[10.1093/molbev/msy147](https://doi.org/10.1093/molbev/msy147)
+
+* Flouri T., Jiao X., Rannala B., Yang Z. (2020)
+**A Bayesian Implementation of the Multispecies Coalescent Model with Introgression for Phylogenomic Analysis.**
+*Molecular Biology and Evolution*, 37(4):1211-1223.
+doi:[10.1093/molbev/msz296](https://doi.org/10.1093/molbev/msz296)
+
 * Flouri T., Huang J., Jiao X., Kapli P., Rannala B., Yang Z. (2022)
 **Bayesian Phylogenetic Inference using Relaxed-clocks and the Multispecies Coalescent.**
 *Molecular Biology and Evolution*, 39(8).
 doi:[10.1093/molbev/msac161](https://doi.org/10.1093/molbev/msac161)
+
+* Flouri T., Jiao X., Huang J., Rannala B., Yang Z. (2023)
+**Efficient Bayesian inference under the multispecies coalescent with migration.**
+*Proceedings of the National Academy of Sciences*, 120(44):e2310708120.
+doi:[10.1073/pnas.2310708120](https://doi.org/10.1073/pnas.2310708120)
+
+* Rannala B., Yang Z. (2017)
+**Efficient Bayesian Species Tree Inference under the Multispecies Coalescent.**
+*Systematic Biology*, 66(5):823-842.
+doi:[0.1093/sysbio/syw119](http://dx.doi.org/0.1093/sysbio/syw119)
+
+* Yang Z., Rannala B. (2003)
+**Bayes Estimation of Species Divergence Times and Ancestral Population Sizes using DNA Sequences From Multiple Loci.**
+*Genetics*, 164:1645-1656.
+Available at: [http://www.genetics.org/content/164/4/1645.long](http://www.genetics.org/content/164/4/1645.long)
+
+
