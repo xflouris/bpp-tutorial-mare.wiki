@@ -117,9 +117,17 @@ migration = 2
             S C
 ```
 
-the priors are $M_{AC} \sim G(2,100)$ with the prior mean 0.02 and $M_{SC} ~ G(2,200)$ from the default prior specified by `migprior`.
+the priors are $M_{AC} \sim G(2,100)$ with the prior mean 0.02 and $M_{SC} \sim G(2,200)$ from the default prior specified by `migprior`.
 
 ### Model of variable migration rates among loci
 
 In this model, the migration rate $M_i$ at each locus $i$ varies according to a gamma distribution $M_i \sim G(\alpha_M,\alpha_M / \overline{M})$, with shape parameter $\alpha_M$ while the mean rate $\overline{M}$ is assigned the gamma prior $G(\alpha,\beta)$. Here $\alpha_M$ is a parameter that characterize the variation of $M_i$ among loci, with a small $\alpha_M$ (say 0.5 or 1) meaning highly variable rates among loci and a large $\alpha_M$ meaning nearly constant migration rates among loci (with $\alpha_M = \inf$ meaning that all loci have the same rate).
 
+```
+ migprior = 2 200
+migration = 2
+            A C 2 100 5
+            S C         
+```
+
+In the above example, $M_{SC}$ is applied to all loci with the default prior $G(2,200)$, but $M_{AC}$ varies among loci according to the shape parameter $\alpha_M = 5$, and the mean rate for all loci $\overline{M}_{AC}$ is assigned the gamma prior $G(2,100)$.
