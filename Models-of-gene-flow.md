@@ -132,4 +132,4 @@ migration = 2
 
 In the above example, $M_{SC}$ is applied to all loci with the default prior $G(2,200)$, but $M_{AC}$ varies among loci according to the shape parameter $\alpha_M = 5$, and the mean rate for all loci $\overline{M}_{AC}$ is assigned the gamma prior $G(2,100)$.
 
-#### Next: [Demo 3: Parameter estimation under the MSC-I (Baobab dataset)](Parameter-estimation-under-the-MSC-I-(Baobab-dataset))](Models-of-gene-flow)
+#### Next: [Demo 3: Parameter estimation under the MSC-I (Baobab dataset)](Parameter-estimation-under-the-MSC-I-(Baobab-dataset))
