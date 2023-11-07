@@ -25,6 +25,7 @@
 * [Output files](Parameter-estimation-under-the-MSC-(Baobab-dataset)#Output-files)
 
 ## [Models of gene flow](Models-of-gene-flow)
+* [Multispecies coalesscent with introgression (MSC-I) model](Models-of-gene-flow#multispecies-coalescent-with-introgression-msc-i-model)
 
 ## [Parallelization and checkpointing](Parallelization-and-checkpointing)
 
