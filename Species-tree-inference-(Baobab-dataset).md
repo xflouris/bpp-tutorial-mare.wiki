@@ -85,13 +85,13 @@ Finally, run bpp on a compute node:
 srun --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=1G --partition=short --pty bash
 bpp --cfile baobab.A01.ctl
 ```
-If BPP you run into problems with core pinning, or BPP exits with the error: "Error whiel pinning thread to core." then try running BPP with the `--no-pin` option:
+If you run into problems with core pinning, or BPP exits with the error: "Error while pinning thread to core." then try running BPP with the `--no-pin` option:
 
 ```bash
 bpp --no-pin --cfile baobab.A01.ctl
 ```
 
-Typically, we need to run at least two analyses in order to check for convergence. We will compare runs when they finish.
+Typically, we need to make at least two runs in order to check for convergence. We will compare runs when they finish.
 
 
 ## Output screen
