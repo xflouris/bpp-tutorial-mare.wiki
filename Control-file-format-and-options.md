@@ -98,7 +98,7 @@ species&tree =  6  Adig Agra Agre Amad Arub Smic
     nloci = 100    # number of data sets (alignments) in seqfile
 
 cleandata = 0      # remove sites with ambiguity data (1:yes, 0:no)?
-
+phase = 0 0 0 0 0 0     # phase data
 # species model prior (four potential priors: 0,1,2,3)
 # Method A01 (species tree inference) uses speciesmodelprior = 1
 # Method A10 (species delimitation with a fixed guide tree) uses either speciesmodelprior=0,1
