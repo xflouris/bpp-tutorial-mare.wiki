@@ -38,8 +38,8 @@ BPP implements four methods for analyzing multi-locus sequence data. They can be
     <td colspan="2" align="center"><b>speciestree</b></td>
   </tr>
   <tr>
-    <td align="center"><b>1</b></td>
     <td align="center"><b>0</b></td>
+    <td align="center"><b>1</b></td>
   </tr>
   <tr>
     <td align="center"><b>0</b></td>
