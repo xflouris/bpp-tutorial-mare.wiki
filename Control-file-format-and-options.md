@@ -105,8 +105,8 @@ cleandata = 0      # remove sites with ambiguity data (1:yes, 0:no)?
 # Method A11 (joint species delimitation and species tree inference) uses either speciesmodelprior=0,1,2,3
 speciesmodelprior = 1         * 0: uniform labeled histories; 1:uniform rooted trees
 
-# theta and gamma priors
- thetaprior = 2 0.01 e         # Inverse-Gamma(a, b) for theta
+# gamma and inverse gamma priors on thetas and root tau
+ thetaprior = 2 0.01 e         # Inverse-Gamma(a, b) for thetas
  tauprior   = 3 0.07           # Inverse-Gamma(a, b) for root tau
 
 # equivalently, we could have used:
