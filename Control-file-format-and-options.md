@@ -138,7 +138,7 @@ sampfreq = 5           # log sample every 5th step (after burnin)
 ```
 ### Priors on theta and tau
 
-All &theta; parameters (both modern and extinct ancestral species) in the MSC model are assigned one of the following four available priors:
+All $\theta$ parameters (both modern and extinct ancestral species) in the MSC model are assigned one of the following four available priors:
 
 ```
 thetaprior = gamma a b          # Gamma(a,b) 
@@ -147,14 +147,14 @@ thetaprior = invgamma a b       # Inverse-Gamma(a,b) with integrated-out theta
 thetaprior = beta p q min max   # Beta(p,q,min,max)
 ```
 
-The prior for the the root node &tau; is:
+The prior for the the root node $\tau$ is:
 ```
 tauprior = gamma a b           # Gamma(a,b)
 tauprior = invgamma a b        # Inverse-Gamma(a,b)
 ```
 Inverse-Gamma is used by default if the distribution is not specified (e.g. thetaprior = a b)
 
-In our demo, we use a diffuse prior by setting the shape a=2, and we adjust the rate parameter (b) to reflect the mean (a/b).
+In our demo, we use a diffuse prior by setting the shape $a=2$, and we adjust the rate parameter ($b$) to reflect the mean ($a/b$).
 
 ![](https://github.com/xflouris/bpp-tutorial-mare/blob/main/figs/plot-prior.png)
 
