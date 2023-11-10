@@ -111,6 +111,7 @@ rm bpp-4.7.0-linux-x86_64.tar.gz
 ### Obtaining the tutorial files
 
 ```bash
+cd scratch
 wget https://github.com/xflouris/bpp-tutorial-mare/raw/main/data/baobab.tar.gz
 tar zxvf baobab.tar.gz
 rm baobab.tar.gz
