@@ -115,6 +115,7 @@ cd scratch
 wget https://github.com/xflouris/bpp-tutorial-mare/raw/main/data/baobab.tar.gz
 tar zxvf baobab.tar.gz
 rm baobab.tar.gz
+cd
 ```
 
 #### Next: [BPP Assumptions](BPP-assumptions-models-and-input-files)
