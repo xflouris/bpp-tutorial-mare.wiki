@@ -57,8 +57,8 @@ We will use the following control file for the inference (which already includes
 ```
           seed =  -1
 
-       seqfile = baobab.100.bppDat
-      Imapfile = baobab.6taxa.spMap
+       seqfile = /home/username/scratch/baobab/baobab.phy
+      Imapfile = /home/username/scratch/baobab/baobab.map
        outfile = model3.out
       mcmcfile = mcmc.txt
 
