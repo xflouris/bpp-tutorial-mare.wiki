@@ -14,13 +14,13 @@ Create the appropriate folders and copy the control file:
 cd scratch
 mkdir -p bpp-runs/A00
 cd bpp-runs/A00
-cp ~/baobab/A00/baobab.A00.msci.ctl .
+cp ~/scratch/baobab/A00/baobab.A00.msci.ctl .
 ```
 Now open the control file and edit the path to the sequence and map file, so that it looks like that:
 
 ```
- seqfile = /home/username/baobab/baobab.phy
-Imapfile = /home/username/baobab/baobab.map
+ seqfile = /home/username/scratch/baobab/baobab.phy
+Imapfile = /home/username/scratch/baobab/baobab.map
 ```
 You can use the available editors to open the file, e.g.
 ```bash
@@ -95,11 +95,11 @@ We will use the following control file for the inference (which already includes
 
 Request a compute node and run BPP:
 ```bash
-srun --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=1G --partition=short --pty bash
+srun --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=1G --partition=debug --pty bash
 bpp --cfile baobab.A00.msci.ctl
 ```
 
-If BPP you run into problems with core pinning, or BPP exits with the error: "Error whiel pinning thread to core." then try running BPP with the `--no-pin` option:
+If BPP you run into problems with core pinning, or BPP exits with the error: "Error while pinning thread to core." then try running BPP with the `--no-pin` option:
 
 ```bash
 bpp --no-pin --cfile baobab.A00.ctl
