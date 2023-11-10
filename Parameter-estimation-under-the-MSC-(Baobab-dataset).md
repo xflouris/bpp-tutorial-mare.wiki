@@ -20,8 +20,8 @@ cp ~/scratch/baobab/A00/baobab.A00.ctl .
 Now open the control file and edit the path to the sequence and map file, so that it looks like that:
 
 ```
- seqfile = /home/username/baobab/baobab.phy
-Imapfile = /home/username/baobab/baobab.map
+ seqfile = /home/username/scratch/baobab/baobab.phy
+Imapfile = /home/username/scratch/baobab/baobab.map
 ```
 You can use the available editors to open the file, e.g.
 ```bash
