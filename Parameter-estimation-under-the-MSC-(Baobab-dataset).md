@@ -15,7 +15,7 @@ Create the appropriate folders and copy the control file:
 cd scratch
 mkdir -p bpp-runs/A00
 cd bpp-runs/A00
-cp ~/baobab/A00/baobab.A00.ctl .
+cp ~/scratch/baobab/A00/baobab.A00.ctl .
 ```
 Now open the control file and edit the path to the sequence and map file, so that it looks like that:
 
