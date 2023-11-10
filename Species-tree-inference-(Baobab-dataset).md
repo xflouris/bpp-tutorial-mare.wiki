@@ -58,13 +58,13 @@ Create the appropriate folders and copy the control file:
 cd scratch
 mkdir -p bpp-runs/A01
 cd bpp-runs/A01
-cp ~/baobab/A01/baobab.A01.ctl .
+cp ~/scratch/baobab/A01/baobab.A01.ctl .
 ```
 Now open the control file and edit the path to the sequence and map file, so that it looks like that:
 
 ```
- seqfile = /home/username/baobab/baobab.phy
-Imapfile = /home/username/baobab/baobab.map
+ seqfile = /home/username/scratch/baobab/baobab.phy
+Imapfile = /home/username/scratch/baobab/baobab.map
 ```
 You can use the available editors to open the file, e.g.
 ```bash
